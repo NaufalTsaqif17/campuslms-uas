@@ -34,6 +34,7 @@ _default_hosts = [
     'localhost',
     '127.0.0.1',
     'testserver',
+    '.vercel.app',
     '.onrender.com',
     '.koyeb.app',
     '.railway.app',
@@ -48,6 +49,7 @@ _default_origins = [
     'http://127.0.0.1:8000',
     'http://localhost:8008',
     'http://127.0.0.1:8008',
+    'https://*.vercel.app',
     'https://*.onrender.com',
     'https://*.koyeb.app',
     'https://*.railway.app',
@@ -157,9 +159,10 @@ elif os.environ.get('DB_HOST'):
         'PORT': os.environ.get('DB_PORT', '5432'),
     }}
 else:
+    sqlite_path = Path('/tmp/campuslms-uas.sqlite3') if os.environ.get('VERCEL') else (BASE_DIR / 'db.sqlite3')
     DATABASES = {'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': sqlite_path,
     }}
 
 CACHES = {
@@ -184,6 +187,8 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 if HAS_WHITENOISE:
+    WHITENOISE_USE_FINDERS = True
+    WHITENOISE_AUTOREFRESH = False
     STORAGES = {
         'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
         'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi &amp; Tutorial Proyek 3 Mandiri (UAS PSS) — CampusLMS</title>
+  <style>
+    :root { --teal: #087d72; --navy: #142b36; --ink: #1f323d; --muted: #5c7079; --line: #d6e2e2; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #eef3f3; color: var(--ink);
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 13.5px; line-height: 1.65;
+    }
+    .print-bar {
+      position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff;
+      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .print-bar button {
+      background: #10a394; color: #fff; border: 0; padding: 9px 16px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .sheet {
+      max-width: 210mm; margin: 24px auto 48px; background: #fff;
+      padding: 20mm 18mm; box-shadow: 0 10px 35px rgba(0,0,0,0.08); border-radius: 6px;
+    }
+    .cover {
+      border: 2px solid var(--teal); border-radius: 14px; padding: 28px 26px;
+      background: linear-gradient(180deg, #f3faf7 0%, #ffffff 100%); margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block; background: var(--teal); color: #fff; font-size: 10.5px;
+      font-weight: 700; letter-spacing: 1.2px; padding: 4px 10px; border-radius: 5px; text-transform: uppercase;
+    }
+    h1 { font-size: 25px; line-height: 1.25; color: var(--navy); margin: 12px 0 8px; }
+    h2 {
+      font-size: 17px; color: var(--navy); border-bottom: 2px solid #e2efec;
+      padding-bottom: 6px; margin: 28px 0 12px;
+    }
+    h3 { font-size: 14.5px; color: var(--teal); margin: 18px 0 8px; }
+    .editable-box {
+      margin-top: 18px; background: #fff; border: 1px dashed #8bc4b9;
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .editable-hint { font-size: 11px; color: var(--teal); font-weight: 700; margin-bottom: 8px; display: block; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 12.5px; }
+    th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+    th { background: #f2f8f7; color: var(--navy); font-weight: 700; }
+    code { background: #eef6f4; color: #0c635a; padding: 2px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }
+    pre {
+      background: #132731; color: #dcf2ec; padding: 13px 15px; border-radius: 9px;
+      overflow-x: auto; font-size: 11.5px; line-height: 1.5; font-family: Consolas, monospace;
+    }
+    .erd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .erd-box { border: 1px solid #bddbd4; border-radius: 8px; padding: 10px 12px; background: #f9fdfc; font-size: 11.5px; }
+    .erd-box strong { display: block; color: var(--teal); border-bottom: 1px solid #dcece8; padding-bottom: 4px; margin-bottom: 5px; }
+    @media print {
+      body { background: #fff; }
+      .print-bar, .editable-hint { display: none !important; }
+      .sheet { box-shadow: none; margin: 0; max-width: none; padding: 10mm 12mm; }
+      .editable-box { border: 1px solid var(--line); }
+      h2 { page-break-after: avoid; }
+      table, pre, .erd-box { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <div>
+      <strong>Laporan &amp; Tutorial Proyek 3 : Mandiri (Siap Ekspor PDF untuk KULINO &amp; Drive)</strong>
+      <div style="font-size:11.5px;color:#a9ccc4">Klik kolom identitas di bawah untuk mengubah Nama, NIM, &amp; Link Hosting sebelum mencetak ke PDF.</div>
+    </div>
+    <button type="button" onclick="window.print()">Cetak / Simpan sebagai PDF (Ctrl+P)</button>
+  </div>
+
+  <main class="sheet">
+    <section class="cover">
+      <span class="badge">Proyek 3 : Mandiri · Pemrograman Sisi Server (UAS)</span>
+      <h1>Dokumentasi &amp; Tutorial Sistem CampusLMS:<br>RESTful API, JWT Auth, Peta Kampus, &amp; Kalender Akademik</h1>
+      <p style="color:var(--muted);margin:0">Aplikasi Backend &amp; Portal Akademik Terpadu Berbasis Python Django 5/6 &amp; PostgreSQL</p>
+
+      <div class="editable-box" contenteditable="true" spellcheck="false">
+        <span class="editable-hint">✎ KLIK DI SINI UNTUK MENGISI IDENTITAS MAHASISWA SEBELUM CETAK PDF:</span>
+        <table>
+          <tr><th style="width:190px">Nama Mahasiswa</th><td>[Isi Nama Lengkap Anda]</td></tr>
+          <tr><th>NIM / Kelompok Kelas</th><td>[Isi NIM Anda, mis. A11.2024.xxxxx] — Kelas PSS [Kode Kelas]</td></tr>
+          <tr><th>URL Hosting Live</th><td>https://campuslms-uas.onrender.com</td></tr>
+          <tr><th>URL Dokumentasi API</th><td>https://campuslms-uas.onrender.com/api/docs/</td></tr>
+          <tr><th>Repository GitHub</th><td>https://github.com/[username]/campuslms-uas</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <h2>1. Desain Database, Model &amp; Schema</h2>
+    <p>
+      Basis data dirancang dalam bentuk relasional terintegrasi yang menghubungkan domain **Learning Management System (LMS)**
+      dengan **Navigasi Peta Gedung/Ruang Kampus**, **Jadwal &amp; Kalender Mata Kuliah**, **Target Belajar Mahasiswa**, serta
+      **Manajemen Keamanan Token JWT** dalam 11 tabel utama:
+    </p>
+    <div class="erd-grid">
+      <div class="erd-box"><strong>1. CampusBuilding</strong><code>id (PK)</code>, <code>code (UQ)</code>, <code>name</code>, <code>category</code>, <code>latitude</code>, <code>longitude</code>, <code>map_x</code>, <code>map_y</code>, <code>floors</code>, <code>facilities</code></div>
+      <div class="erd-box"><strong>2. CampusRoom</strong><code>id (PK)</code>, <code>building_id (FK)</code>, <code>code (UQ)</code>, <code>name</code>, <code>floor</code>, <code>capacity</code>, <code>room_type</code>, <code>is_active</code></div>
+      <div class="erd-box"><strong>3. Course</strong><code>id (PK)</code>, <code>code (UQ)</code>, <code>name</code>, <code>credits</code>, <code>semester</code>, <code>price</code>, <code>teacher_id (FK User)</code></div>
+      <div class="erd-box"><strong>4. CourseSchedule</strong><code>id (PK)</code>, <code>course_id (FK)</code>, <code>room_id (FK)</code>, <code>day_of_week</code>, <code>start_time</code>, <code>end_time</code>, <code>session_type</code></div>
+      <div class="erd-box"><strong>5. AcademicEvent</strong><code>id (PK)</code>, <code>title</code>, <code>event_type</code>, <code>course_id (FK)</code>, <code>building_id (FK)</code>, <code>start_date</code>, <code>end_date</code>, <code>is_important</code></div>
+      <div class="erd-box"><strong>6. CourseMember</strong><code>id (PK)</code>, <code>course_id (FK)</code>, <code>user_id (FK)</code>, <code>roles (std/ast)</code><br><em>Unique(course_id, user_id)</em></div>
+      <div class="erd-box"><strong>7. CourseContent</strong><code>id (PK)</code>, <code>course_id (FK)</code>, <code>parent_id (Self-FK)</code>, <code>name</code>, <code>video_url</code>, <code>file_attachment</code></div>
+      <div class="erd-box"><strong>8. Comment &amp; 9. Completion</strong>Diskusi &amp; progres materi peserta dengan validasi kesamaan mata kuliah &amp; constraint unik</div>
+      <div class="erd-box"><strong>10. StudyTask &amp; 11. RevokedToken</strong>Target belajar privat per <code>user_id</code> serta daftar JTI token JWT yang telah di-logout</div>
+    </div>
+    <p>
+      <strong>Aturan Validasi Integritas (Model Validation):</strong>
+      (a) Nomor lantai <code>CampusRoom</code> tidak boleh melebihi jumlah lantai <code>CampusBuilding</code>;
+      (b) <code>CourseSchedule</code> memiliki <em>anti-clash validation</em> yang menolak pembuatan jadwal bila ruangan yang sama telah terpakai pada hari dan rentang jam yang beririsan;
+      (c) Koordinat GPS dan waktu mulai–selesai agenda divalidasi sebelum disimpan ke database.
+    </p>
+
+    <h2>2. Arsitektur RESTful API v1</h2>
+    <table>
+      <thead>
+        <tr><th>Kategori</th><th>Method &amp; Endpoint</th><th>Akses</th><th>Fungsi Utama</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>System</td><td><code>GET /api/v1/health/</code>, <code>/api/v1/summary/</code></td><td>Publik</td><td>Status server, database, jadwal hari ini &amp; statistik kampus</td></tr>
+        <tr><td>Auth (JWT)</td><td><code>POST /api/v1/auth/register/</code>, <code>/login/</code>, <code>/refresh/</code>, <code>/logout/</code>, <code>GET /me/</code></td><td>Publik / Bearer</td><td>Registrasi, penerbitan Access &amp; Refresh Token HS256, profil &amp; pencabutan token</td></tr>
+        <tr><td>Courses</td><td><code>GET, POST /api/v1/courses/</code><br><code>GET, PATCH, DELETE /api/v1/courses/{id}/</code><br><code>POST, DELETE /api/v1/courses/{id}/enroll/</code></td><td>Publik (GET)<br>Pemilik/Admin<br>Bearer</td><td>CRUD katalog mata kuliah serta pendaftaran peserta kelas secara mandiri</td></tr>
+        <tr><td>Campus Map</td><td><code>GET, POST /api/v1/buildings/</code><br><code>GET, POST /api/v1/rooms/</code></td><td>Publik (GET)<br>Admin (POST)</td><td>Data lokasi gedung kampus, koordinat peta, fasilitas, dan kapasitas ruangan</td></tr>
+        <tr><td>Calendar</td><td><code>GET, POST /api/v1/schedules/</code><br><code>GET, POST /api/v1/events/</code></td><td>Publik (GET)<br>Bearer (POST)</td><td>Jadwal kuliah mingguan (anti-bentrok ruang) &amp; kalender akademik UTS/UAS/Tugas</td></tr>
+        <tr><td>Study Tasks</td><td><code>GET, POST /api/v1/tasks/</code><br><code>PATCH, DELETE /api/v1/tasks/{id}/</code></td><td>Bearer (Isolasi User)</td><td>Manajemen target belajar pribadi yang terisolasi untuk masing-masing akun pengguna</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Autentikasi &amp; Otorisasi (JWT HS256)</h2>
+    <p>
+      Sistem mengimplementasikan standar <strong>JSON Web Token (RFC 7519)</strong> menggunakan algoritma tanda tangan
+      <code>HMAC-SHA256</code>. Setiap token memuat klaim <code>sub</code> (ID user), <code>type</code> (<code>access</code> / <code>refresh</code>),
+      <code>jti</code> unik, <code>iat</code>, dan <code>exp</code>. Saat pengguna melakukan <code>POST /api/v1/auth/logout/</code>,
+      ID token (<code>jti</code>) dicatat ke tabel <code>RevokedToken</code> sehingga token lama langsung ditolak dengan kode <code>401 token_revoked</code>.
+    </p>
+    <pre>POST /api/v1/auth/login/
+Content-Type: application/json
+
+{"username": "pengajar1", "password": "DemoPss2026!"}
+
+# Penggunaan pada Request Berikutnya:
+Authorization: Bearer &lt;access_token&gt;</pre>
+
+    <h2>4. Throttling, Pagination, Filtering, dan Sorting</h2>
+    <ul>
+      <li><strong>Throttling (Rate Limiting):</strong> Membatasi kuota permintaan per menit berdasarkan ruang lingkup (<code>anon: 60/mnt</code>, <code>user: 180/mnt</code>, <code>auth: 15/mnt</code> untuk proteksi brute-force login). Setiap respons menyertakan header <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, dan <code>X-RateLimit-Reset</code>, serta mengembalikan HTTP <code>429 Too Many Requests</code> beserta <code>Retry-After</code> saat kuota habis.</li>
+      <li><strong>Pagination:</strong> Seluruh endpoint koleksi mendukung <code>?page=1&amp;page_size=10</code> dan mengembalikan metadata <code>count</code>, <code>page</code>, <code>page_size</code>, <code>total_pages</code>, <code>next</code>, <code>previous</code>, dan <code>results</code>.</li>
+      <li><strong>Filtering &amp; Search:</strong> Mendukung pencarian teks <code>?search=</code> dan filter spesifik seperti <code>?semester=4&amp;min_price=20000</code>, <code>?category=lab</code>, <code>?day=1</code>, <code>?event_type=exam&amp;important=true</code>, dan <code>?status=in_progress</code>.</li>
+      <li><strong>Sorting:</strong> Mendukung parameter <code>?ordering=price</code> (menaik) maupun <code>?ordering=-price</code> (menurun) dengan validasi daftar kolom yang diizinkan.</li>
+    </ul>
+
+    <h2>5. Unit Testing Otomatis</h2>
+    <p>Pengujian unit pada <code>code/core/tests.py</code> mencakup 5 kelompok pengujian otomatis:</p>
+    <pre>cd code
+python manage.py test --settings=simplelms.test_settings -v 2</pre>
+    <ul>
+      <li><code>DatabaseSchemaAndValidationTests</code>: Menguji idempotensi seeder, batas koordinat gedung/lantai ruang, deteksi jadwal ruangan bentrok, rollback atomik CSV, dan optimasi query N+1 ORM.</li>
+      <li><code>JwtAuthenticationTests</code>: Menguji alur registrasi, login, validasi signature token, refresh token, dan pencabutan token saat logout.</li>
+      <li><code>RestApiCrudAndFeaturesTests</code>: Menguji CRUD mata kuliah, proteksi kepemilikan (HTTP 403), pendaftaran kelas, API peta kampus, API kalender, dan isolasi tugas antar-pengguna.</li>
+      <li><code>ThrottlingPaginationFilteringSortingTests</code>: Menguji navigasi halaman, multi-filter, pengurutan, serta pemicuan HTTP <code>429 Too Many Requests</code>.</li>
+      <li><code>DocsAndWebPresentationTests</code>: Memastikan skema OpenAPI 3.0.3, Swagger UI, dan seluruh halaman web merespons <code>200 OK</code>.</li>
+    </ul>
+
+    <h2>6. Dokumentasi OpenAPI &amp; Pengujian Postman</h2>
+    <ol>
+      <li><strong>Swagger OpenAPI 3.0:</strong> Buka <code>/api/docs/</code> di browser untuk membaca skema parameter dan mencoba fitur <em>Try it out</em> beserta tombol <em>Authorize</em> JWT.</li>
+      <li><strong>Live API Playground:</strong> Buka menu <code>/api-playground/</code> di aplikasi web untuk menjalankan 9 skenario uji instan dan melihat sisa kuota <code>X-RateLimit-Remaining</code> secara langsung.</li>
+      <li><strong>Koleksi Postman:</strong> Buka aplikasi Postman → klik <strong>Import</strong> → pilih file <code>docs/CampusLMS_UAS.postman_collection.json</code> → jalankan request <em>Login Dosen (Auto-Save JWT Token)</em>, maka variabel <code>{{access_token}}</code> otomatis terisi untuk seluruh endpoint lainnya.</li>
+    </ol>
+
+    <h2>7. Tutorial Deployment Cloud Hosting (Render + Neon PostgreSQL)</h2>
+    <ol>
+      <li>Buat database PostgreSQL gratis permanen di <strong>Neon (neon.tech)</strong>, lalu salin URL koneksi <code>postgresql://...?sslmode=require</code>.</li>
+      <li>Unggah isi folder proyek <code>UAS</code> ke repository GitHub baru.</li>
+      <li>Buka <strong>Render (render.com)</strong> → <strong>New Web Service</strong> → hubungkan repository GitHub tersebut.</li>
+      <li>Atur <strong>Build Command</strong>:<br><code>pip install -r requirements.txt &amp;&amp; cd code &amp;&amp; python manage.py collectstatic --noinput &amp;&amp; python manage.py migrate --noinput &amp;&amp; python manage.py seed_campus</code></li>
+      <li>Atur <strong>Start Command</strong>:<br><code>cd code &amp;&amp; gunicorn simplelms.wsgi:application --bind 0.0.0.0:$PORT --workers 2</code></li>
+      <li>Tambahkan Environment Variables: <code>PYTHON_VERSION=3.12.7</code>, <code>DEBUG=False</code>, <code>SECRET_KEY=(string-acak)</code>, dan <code>DATABASE_URL=(URL-Neon-PostgreSQL)</code>.</li>
+      <li>Klik <strong>Deploy Web Service</strong> hingga berstatus <strong>Live</strong>, lalu perbarui variabel <code>base_url</code> di Postman ke URL Render Anda untuk pengujian live.</li>
+    </ol>
+  </main>
+</body>
+</html>

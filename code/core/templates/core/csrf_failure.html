@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesi Keamanan · CampusLMS</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body class="error-page">
+  <main class="error-card">
+    <div class="brand-mark">C</div>
+    <p class="eyebrow">KEAMANAN SESI</p>
+    <h1>Formulir perlu dimuat ulang</h1>
+    <p>Token keamanan CSRF tidak cocok atau sesi telah diperbarui. Silakan muat ulang halaman dan coba kembali.</p>
+    <a class="text-link" href="{{ retry_path|default:'/' }}">Muat ulang halaman →</a>
+  </main>
+</body>
+</html>

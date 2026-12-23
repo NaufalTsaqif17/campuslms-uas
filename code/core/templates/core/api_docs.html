@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi OpenAPI · CampusLMS UAS</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f8f8; color: #142b36; }
+    .docs-topbar {
+      background: #142b36; color: #fff; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .docs-topbar strong { font-size: 16px; letter-spacing: -0.3px; }
+    .docs-topbar span { font-size: 12px; color: #9fc7bc; margin-left: 10px; }
+    .docs-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .docs-links a {
+      color: #fff; text-decoration: none; font-size: 12px; font-weight: 600;
+      padding: 7px 13px; border-radius: 8px; background: #087d72;
+    }
+    .docs-links a.alt { background: #234352; }
+    .quick-banner {
+      max-width: 1200px; margin: 16px auto 0; padding: 12px 20px;
+      background: #e5f4ef; border: 1px solid #c7e5da; border-radius: 10px;
+      font-size: 12px; color: #1e4d43;
+    }
+    #fallback-docs { max-width: 1200px; margin: 20px auto; padding: 0 20px 40px; display: none; }
+    .ep-card { background: #fff; border: 1px solid #dce6e6; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+    .ep-method { display: inline-block; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 5px; background: #087d72; color: #fff; margin-right: 10px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header class="docs-topbar">
+    <div>
+      <strong>CampusLMS OpenAPI 3.0 Docs</strong>
+      <span>Proyek 3 Mandiri · UAS Pemrograman Sisi Server</span>
+    </div>
+    <div class="docs-links">
+      <a class="alt" href="/api/v1/openapi.json" target="_blank">OpenAPI JSON ↗</a>
+      <a class="alt" href="/api-playground/">Buka Live API Tester</a>
+      <a href="/">← Kembali ke Aplikasi</a>
+    </div>
+  </header>
+  <div class="quick-banner">
+    <strong>Tip Uji Autentikasi JWT:</strong> Jalankan <code>POST /api/v1/auth/login/</code> dengan akun demo
+    (<code>siswa1</code> / <code>DemoPss2026!</code> atau <code>pengajar1</code> / <code>DemoPss2026!</code>), salin nilai
+    <code>access_token</code>, lalu klik tombol <strong>Authorize</strong> di kanan atas.
+  </div>
+  <div id="swagger-ui"></div>
+  <div id="fallback-docs">
+    <h2>Daftar Endpoint OpenAPI (Mode Offline)</h2>
+    <div id="fallback-list">Memuat skema dari <code>/api/v1/openapi.json</code>…</div>
+  </div>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    if (window.SwaggerUIBundle) {
+      window.SwaggerUIBundle({
+        url: '/api/v1/openapi.json',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        persistAuthorization: true
+      });
+    } else {
+      document.getElementById('fallback-docs').style.display = 'block';
+      fetch('/api/v1/openapi.json').then(r => r.json()).then(spec => {
+        const html = [];
+        for (const [path, methods] of Object.entries(spec.paths || {})) {
+          for (const [m, info] of Object.entries(methods)) {
+            html.push(`<div class="ep-card"><span class="ep-method">${m}</span><code>${path}</code> — ${info.summary || ''}</div>`);
+          }
+        }
+        document.getElementById('fallback-list').innerHTML = html.join('');
+      });
+    }
+  </script>
+</body>
+</html>

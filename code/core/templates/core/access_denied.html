@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akses Ditolak (403) · CampusLMS</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body class="error-page">
+  <main class="error-card">
+    <div class="brand-mark" style="background:#b83b33;margin-bottom:20px">!</div>
+    <p class="eyebrow" style="color:#b83b33">HTTP 403 · AKSES DIBATASI</p>
+    <h1 style="font-size:26px">Anda tidak memiliki izin ke halaman ini</h1>
+    <p style="color:var(--muted);margin-bottom:16px">{{ detail }}</p>
+    <div class="notice" style="margin-bottom:20px">
+      <strong>Informasi Hak Akses:</strong>
+      Peran aktif Anda: <code>{{ current_role_label }}</code> · Diizinkan untuk: <strong>{{ allowed_roles_text }}</strong>.
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="button primary" href="/">← Kembali ke Dashboard</a>
+      {% if is_guest %}
+      <a class="button secondary" href="{% url 'login' %}">Masuk dengan Akun</a>
+      {% else %}
+      <a class="button secondary" href="/profile/">Lihat Profil Saya</a>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

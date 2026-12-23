@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "CampusLMS UAS — Proyek 3 Mandiri (PSS)",
+    "_postman_id": "a7f90c2e-5440-4b9c-9d1a-2026campuslms",
+    "description": "Koleksi pengujian RESTful API CampusLMS (Proyek 3 Mandiri UAS Pemrograman Sisi Server). Jalankan endpoint 'Login Dosen/Mahasiswa' terlebih dahulu agar {{access_token}} tersimpan otomatis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" },
+    { "key": "access_token", "value": "", "type": "string" },
+    { "key": "refresh_token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. System & Docs",
+      "item": [
+        {
+          "name": "Healthcheck API",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/health/"
+          }
+        },
+        {
+          "name": "Campus Summary & Today Schedules",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/summary/"
+          }
+        },
+        {
+          "name": "OpenAPI 3.0 JSON Specification",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/openapi.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Auth (JWT HS256)",
+      "item": [
+        {
+          "name": "Register Akun Baru",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mhs_postman\",\n  \"password\": \"Kampus2026!\",\n  \"email\": \"postman@mhs.campus.ac.id\",\n  \"first_name\": \"Damar\",\n  \"last_name\": \"Wicaksono\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/register/"
+          }
+        },
+        {
+          "name": "Login Dosen (Auto-Save JWT Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) {",
+                  "  pm.collectionVariables.set('access_token', res.access_token);",
+                  "  pm.collectionVariables.set('refresh_token', res.refresh_token || '');",
+                  "}",
+                  "pm.test('Login berhasil dan mengembalikan JWT', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(res.token_type).to.eql('Bearer');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"pengajar1\",\n  \"password\": \"DemoPss2026!\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/login/"
+          }
+        },
+        {
+          "name": "Profil Pengguna Saat Ini (/auth/me/)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/api/v1/auth/me/"
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/refresh/"
+          }
+        },
+        {
+          "name": "Logout & Revoke JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/logout/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Courses (Pagination, Filtering, Sorting, CRUD)",
+      "item": [
+        {
+          "name": "List Courses (Pagination + Sort Harga Tertinggi)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/courses/?page=1&page_size=3&ordering=-price"
+          }
+        },
+        {
+          "name": "Filter Courses (Semester 4 & Search)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/courses/?semester=4&min_price=20000&search=server"
+          }
+        },
+        {
+          "name": "Create Course Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"A11.54609\",\n  \"name\": \"Rekayasa Sistem Terdistribusi\",\n  \"description\": \"Microservices, Message Queue, dan Skalabilitas Backend\",\n  \"credits\": 3,\n  \"semester\": 6,\n  \"price\": 38000\n}"
+            },
+            "url": "{{base_url}}/api/v1/courses/"
+          }
+        },
+        {
+          "name": "Detail Course + Jadwal & Materi",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/courses/1/"
+          }
+        },
+        {
+          "name": "Enroll ke Mata Kuliah",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/api/v1/courses/1/enroll/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Peta Kampus (Buildings & Rooms)",
+      "item": [
+        {
+          "name": "List Semua Gedung Kampus",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/buildings/?ordering=code"
+          }
+        },
+        {
+          "name": "Filter Gedung Laboratorium",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/buildings/?category=lab"
+          }
+        },
+        {
+          "name": "Filter Ruang Kelas Kapasitas >= 40",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/rooms/?min_capacity=40&ordering=-capacity"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Kalender Matkul & Jadwal Kuliah",
+      "item": [
+        {
+          "name": "Jadwal Kuliah Hari Senin",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/schedules/?day=1"
+          }
+        },
+        {
+          "name": "Agenda Kalender Ujian Penting",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/events/?event_type=exam&important=true"
+          }
+        },
+        {
+          "name": "Tambah Agenda Kalender Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Demo Presentasi Proyek 3 Mandiri\",\n  \"description\": \"Presentasi REST API, Auth, Throttling, Map & Kalender\",\n  \"event_type\": \"exam\",\n  \"course_id\": 1,\n  \"building_id\": 1,\n  \"start_date\": \"2026-12-22T09:00:00+07:00\",\n  \"end_date\": \"2026-12-22T11:00:00+07:00\",\n  \"is_important\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/events/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Target Belajar Mahasiswa (Protected CRUD)",
+      "item": [
+        {
+          "name": "List Target Belajar Saya",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/api/v1/tasks/?ordering=due_date"
+          }
+        },
+        {
+          "name": "Tambah Target Belajar Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Upload PDF Laporan UAS ke KULINO & Google Drive\",\n  \"course_id\": 1,\n  \"priority\": \"high\",\n  \"status\": \"in_progress\",\n  \"due_date\": \"2026-12-23\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/tasks/"
+          }
+        }
+      ]
+    }
+  ]
+}

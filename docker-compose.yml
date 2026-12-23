@@ -1,0 +1,36 @@
+name: campuslms-uas-pss
+services:
+  django:
+    build: .
+    ports:
+      - "127.0.0.1:8008:8000"
+    environment:
+      DEBUG: "False"
+      SECRET_KEY: "docker-local-campuslms-uas-secret-key-2026"
+      ALLOWED_HOSTS: "localhost,127.0.0.1"
+      CSRF_TRUSTED_ORIGINS: "http://localhost:8008,http://127.0.0.1:8008"
+      DB_NAME: campus_lms_uas
+      DB_USER: simple_user
+      DB_PASSWORD: simple_password
+      DB_HOST: postgres
+      DB_PORT: "5432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: campus_lms_uas
+      POSTGRES_USER: simple_user
+      POSTGRES_PASSWORD: simple_password
+    volumes:
+      - postgres_uas_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simple_user -d campus_lms_uas"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres_uas_data:

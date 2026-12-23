@@ -1,0 +1,218 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CampusLMS · Portal Akademik</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23087d72'/%3E%3Ctext x='18' y='45' fill='white' font-size='38' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{% static 'core/app.css' %}?v=20261223-teacher5">
+  <script src="{% static 'core/app.js' %}?v=20261223-teacher5" defer></script>
+</head>
+
+<body data-section="{{ section }}" data-object-id="{{ object_id|default:'' }}" data-role="{{ portal_role }}"
+  data-role-label="{{ portal_role_label }}" data-username="{{ portal_username }}"
+  data-full-name="{{ portal_full_name }}">
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <div class="sidebar-scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="CampusLMS Simple LMS, beranda">
+      <span class="brand-mark">C<span class="brand-dot"></span></span>
+      <span>CampusLMS<small>SIMPLE LMS · {{ portal_role_label|upper }}</small></span>
+    </a>
+    <div class="workspace-label">
+      <span class="workspace-icon" data-icon="building"></span>
+      <span>
+        Ruang {{ portal_role_label }}
+        <small>
+          {% if is_guest %}Akses Informasi Umum Kampus{% elif is_student %}Portal Belajar Mahasiswa{% elif is_teacher %}Portal Pengajaran Dosen{% else %}Kendali Penuh Administrator{% endif %}
+        </small>
+      </span>
+    </div>
+
+    <p class="nav-caption">AKADEMIK &amp; KAMPUS</p>
+    <nav aria-label="Navigasi akademik dan kampus">
+      <a href="/" data-nav="dashboard"><span data-icon="grid"></span>Dashboard</a>
+      <a href="/campus-map/" data-nav="campus_map"><span data-icon="map"></span>Peta Kampus<span
+          class="nav-badge teal">MAP</span></a>
+      <a href="/calendar/" data-nav="calendar"><span data-icon="calendar"></span>Kalender &amp; Jadwal</a>
+      <a href="/all-courses/" data-nav="courses"><span data-icon="book"></span>Mata Kuliah</a>
+      <a href="/materials/" data-nav="materials"><span data-icon="folder"></span>Materi Belajar</a>
+      {% if can_access_authenticated %}
+      <a href="/study-planner/" data-nav="planner"><span data-icon="check"></span>Target Belajar</a>
+      {% endif %}
+    </nav>
+
+    {% if can_access_authenticated %}
+    <p class="nav-caption">AKUN PRIBADI</p>
+    <nav aria-label="Akun pribadi">
+      <a href="/profile/" data-nav="profile">
+        <span data-icon="user"></span>Profil Saya
+        <span class="nav-badge">{{ portal_role_label|upper }}</span>
+      </a>
+    </nav>
+    {% endif %}
+
+    {% if can_access_community %}
+    <p class="nav-caption">KOMUNITAS &amp; INSIGHT</p>
+    <nav aria-label="Komunitas dan insight">
+      <a href="/course-members/" data-nav="members"><span data-icon="users"></span>{% if is_teacher %}Peserta Kelas
+        Saya{% else %}Peserta Kelas{% endif %}</a>
+      <a href="/users/" data-nav="users"><span data-icon="user"></span>{% if is_teacher %}Mahasiswa Saya{% else %}Semua
+        Pengguna{% endif %}</a>
+      {% if is_teacher %}
+      <a href="/teacher-insights/" data-nav="teacher_insights"><span data-icon="chart"></span>Insight Kelas Saya</a>
+      {% endif %}
+      {% if can_access_admin_tools %}
+      <a href="/course-stat/" data-nav="statistics"><span data-icon="chart"></span>Statistik Sistem</a>
+      <a href="/profiling/" data-nav="profiling"><span data-icon="pulse"></span>Optimasi ORM<span
+          class="nav-badge">ADMIN</span></a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% if can_access_admin_tools %}
+    <p class="nav-caption">DEVELOPER &amp; ADMIN</p>
+    <nav aria-label="Developer API dan Admin">
+      <a href="/api-playground/" data-nav="playground"><span data-icon="terminal"></span>API Playground<span
+          class="nav-badge teal">v1</span></a>
+      <a href="/api/docs/"><span data-icon="file"></span>Swagger OpenAPI<span class="nav-arrow">↗</span></a>
+      <a href="/admin/"><span data-icon="settings"></span>Django Admin<span class="nav-arrow">↗</span></a>
+    </nav>
+    {% endif %}
+
+    <div class="sidebar-bottom">
+      {% if is_guest %}
+      <div class="sidebar-note">
+        <span class="live-dot"></span>Mode Guest Aktif
+        <p>Anda mengakses informasi umum kampus. Masuk dengan akun Mahasiswa, Dosen, atau Admin untuk fitur lengkap.</p>
+        <a href="{% url 'login' %}">Masuk dengan Akun <span>↗</span></a>
+      </div>
+      {% elif can_access_admin_tools %}
+      <div class="sidebar-note">
+        <span class="live-dot"></span>Akses Administrator
+        <p>Anda memiliki kendali penuh atas statistik sistem, optimasi ORM, dokumentasi OpenAPI, dan manajemen data.</p>
+        <a href="/api/docs/">Buka Swagger OpenAPI <span>↗</span></a>
+      </div>
+      {% elif is_teacher %}
+      <div class="sidebar-note">
+        <span class="live-dot"></span>Portal Dosen
+        <p>Pantau mahasiswa, peserta kelas, jadwal mengajar, dan insight khusus pada mata kuliah yang Anda ampu.</p>
+        <a href="/profile/">Lihat Kelas Diampu <span>↗</span></a>
+      </div>
+      {% else %}
+      <div class="sidebar-note">
+        <span class="live-dot"></span>Portal Mahasiswa
+        <p>Jelajahi peta gedung, pantau jadwal &amp; kalender ujian, dan kelola target belajar pribadi Anda.</p>
+        <a href="/profile/">Lihat Profil &amp; Kelas Saya <span>↗</span></a>
+      </div>
+      {% endif %}
+      <div class="sidebar-footer">SIMPLE LMS <span>{{ portal_role_label|upper }} · PSS 2026</span></div>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button id="menu-toggle" class="icon-button mobile-only" aria-label="Buka navigasi" aria-controls="sidebar"
+          aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+        <span class="breadcrumb-root">CampusLMS</span>
+        <span class="slash">/</span>
+        <strong id="breadcrumb-title">Dashboard</strong>
+      </div>
+      <div class="topbar-right">
+        {% if can_access_admin_tools %}
+        <span class="rate-pill" id="rate-indicator" title="Sisa kuota Rate Limit API per menit">API Ready</span>
+        {% else %}
+        <span class="rate-pill" title="Hak akses aktif saat ini">Role: {{ portal_role_label }}</span>
+        {% endif %}
+
+        {% if is_guest %}
+        <a class="auth-chip" href="{% url 'login' %}" title="Masuk dengan akun terdaftar">
+          <span class="avatar small">GS</span>
+          <span class="account-name">
+            <span>Mode Guest</span>
+            <small>Klik untuk Masuk Akun</small>
+          </span>
+        </a>
+        {% else %}
+        <a class="auth-chip" href="/profile/" title="Buka Profil Saya">
+          <span class="avatar small">{{ portal_initials }}</span>
+          <span class="account-name">
+            <span>{{ portal_full_name }}</span>
+            <small>{{ portal_role_label }} · @{{ portal_username }}</small>
+          </span>
+        </a>
+        <form method="post" action="{% url 'logout' %}" style="margin:0">
+          {% csrf_token %}
+          <button type="submit" class="button secondary small" title="Keluar dari akun">Keluar</button>
+        </form>
+        {% endif %}
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">OVERVIEW</p>
+          <h1 id="page-title">Dashboard</h1>
+          <p class="subtitle" id="page-subtitle">Pantau informasi akademik, peta gedung kampus, dan jadwal kuliah Anda.
+          </p>
+        </div>
+        <div class="heading-actions">
+          <button class="button secondary" id="refresh"><span data-icon="refresh"></span><span>Perbarui</span></button>
+          <a class="button primary" id="primary-action" href="/campus-map/"><span data-icon="map"></span> Peta
+            Kampus</a>
+        </div>
+      </div>
+
+      <div id="load-status" role="status" aria-live="polite" class="load-status">
+        <span class="live-dot"></span><span>Menyiapkan portal akademik…</span>
+      </div>
+
+      <div id="content" aria-busy="true">
+        <div class="skeleton hero-skeleton"></div>
+        <div class="metrics">
+          <div class="skeleton metric-skeleton"></div>
+          <div class="skeleton metric-skeleton"></div>
+          <div class="skeleton metric-skeleton"></div>
+          <div class="skeleton metric-skeleton"></div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="empty-state">Aktifkan JavaScript untuk menampilkan aplikasi interaktif CampusLMS.</div>
+      </noscript>
+
+      <footer class="page-footer">
+        <span>
+          Simple LMS · CampusLMS UAS <span class="footer-dot">·</span>
+          Hak Akses: <strong>{{ portal_role_label }}</strong>
+        </span>
+        <div>
+          {% if can_access_admin_tools %}
+          <a href="/api/docs/">OpenAPI Docs ↗</a>
+          <span class="footer-dot">·</span>
+          <a id="json-link" href="/api/v1/summary/">Lihat JSON Endpoint <span>↗</span></a>
+          {% else %}
+          <a id="json-link" href="/campus-map/" style="display:none"></a>
+          <span>Portal Akademik Kampus Terpadu</span>
+          {% endif %}
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="course-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+    <button class="dialog-close icon-button" id="dialog-close" aria-label="Tutup detail">×</button>
+  </dialog>
+</body>
+
+</html>
